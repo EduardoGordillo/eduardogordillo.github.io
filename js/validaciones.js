@@ -1,78 +1,55 @@
 export function valida(input) {
-  const tipoDeInput = input.dataset.tipo;
-  if (validadores[tipoDeInput]) {
-    validadores[tipoDeInput](input);
-  }
+    // 1. Obtener el valor y el contenedor
+    const value = input.value.trim();
+    const container = input.parentElement;
 
-  if (input.validity.valid) {
-    input.parentElement.classList.remove("input-container--invalid");
-    input.parentElement.querySelector(".input-message-error").innerHTML = "";
-  } else {
-    input.parentElement.classList.add("input-container--invalid");
-    input.parentElement.querySelector(".input-message-error").innerHTML =
-      mostrarMensajeDeError(tipoDeInput, input);
-  }
-}
-
-const tipoDeErrores = [
-  "valueMissing",
-  "typeMismatch",
-  "patternMismatch",
-  "customError",
-];
-
-const mensajesDeError = {
-  nombre: {
-    valueMissing: "El campo nombre no puede estar vacío",
-  },
-  email: {
-    valueMissing: "El campo correo no puede estar vacío",
-    typeMismatch: "El correo no es válido",
-  },
-  nacimiento: {
-    valueMissing: "Este campo no puede estar vacío",
-    customError: "Debes tener al menos 18 años de edad",
-  },
-  numero: {
-    valueMissing: "Este campo no puede estar vacío",
-    patternMismatch: "El formato requerido es XXXXXXXXXX 10 números",
-  },
-  
-};
-
-const validadores = {
-  nacimiento: (input) => validarNacimiento(input),
-};
-
-function mostrarMensajeDeError(tipoDeInput, input) {
-  let mensaje = "";
-  tipoDeErrores.forEach((error) => {
-    if (input.validity[error]) {
-      console.log(tipoDeInput, error);
-      console.log(input.validity[error]);
-      console.log(mensajesDeError[tipoDeInput][error]);
-      mensaje = mensajesDeError[tipoDeInput][error];
+    // 2. Limpiar cualquier mensaje de error previo en el contenedor
+    const oldError = container.querySelector('.error-message');
+    if (oldError) {
+        oldError.remove();
     }
-  });
-  return mensaje;
-}
+    container.style.borderLeft = "none";
 
-function validarNacimiento(input) {
-  const fechaCliente = new Date(input.value);
-  let mensaje = "";
-  if (!mayorDeEdad(fechaCliente)) {
-    mensaje = "Debes tener al menos 18 años de edad";
-  }
+    let errorMessage = "";
 
-  input.setCustomValidity(mensaje);
-}
+    // 3. Lógica de validación (ajusta los IDs según tus inputs)
+    if (input.id === "name") {
+        if (value.length < 3) {
+            errorMessage = "El nombre es demasiado corto.";
+        }
+    } 
+    
+    else if (input.id === "email") {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) {
+            errorMessage = "Introduce un correo electrónico válido.";
+        }
+    } 
+    
+    else if (input.id === "message") {
+        if (value.length < 10) {
+            errorMessage = "El mensaje debe tener al menos 10 caracteres.";
+        }
+    }
 
-function mayorDeEdad(fecha) {
-  const fechaActual = new Date();
-  const diferenciaFechas = new Date(
-    fecha.getUTCFullYear() + 18,
-    fecha.getUTCMonth(),
-    fecha.getUTCDate()
-  );
-  return diferenciaFechas <= fechaActual;
+    // 4. Mostrar el error si existe
+    if (errorMessage) {
+        // Aplicamos el estilo visual al contenedor
+        container.style.borderLeft = "4px solid #d63031";
+
+        // Creamos el elemento del mensaje
+        const errorSpan = document.createElement('span');
+        errorSpan.className = 'error-message';
+        errorSpan.textContent = errorMessage;
+        
+        // Estilo directo para asegurar que se vea
+        errorSpan.style.color = "#d63031";
+        errorSpan.style.fontSize = "0.8rem";
+        errorSpan.style.display = "block";
+        errorSpan.style.marginTop = "5px";
+
+        container.appendChild(errorSpan);
+    }
+
+    return errorMessage === "";
 }

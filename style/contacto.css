@@ -1,150 +1,267 @@
-/* style/contacto.css */
+/* 
+   ESTILO CORREGIDO: Uso estricto de variables.css 
+   Diseño estructurado para evitar que el contenido se amontone.
+*/
 
-.contacto {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: calc(100vh - 60px);
-    padding: 4rem 2rem;
-    
-    gap: 3rem;
-}
-
-/* 2. La "Tarjeta" del Formulario (Aquí está el cambio principal) */
-/* Queremos que se vea como un objeto físico, no solo texto sobre fondo negro */
-.carta__form {
-    grid-column: 1 / 2;
-    background: #ffffff; /* FONDO BLANCO TOTAL */
-    padding: 3rem;
-    border-radius: 30px; /* Bordes muy redondeados para estilo moderno */
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4); /* Sombra profunda */
-    border: 1px solid rgba(255,255,255,0.1);
+.contact-page {
+    padding: var(--spacing-xl) var(--spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--bg-light);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
 }
 
-/* Títulos y textos dentro del formulario */
-.carta__form h1 {
-    color: #1a1c2e; /* Color oscuro elegante */
-    font-weight: 800;
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.carta__form p {
-    color: #6c757d;
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-}
-
-/* Estilo de los inputs (Eliminando el gris) */
-.carta__form input, 
-.carta__form select {
-    background: #f8f9fa;
-    border: 2px solid #e9ecef;
-    border-radius: 12px; /* Bordes redondeados en inputs */
-    padding: 1rem;
+/* --- SECCIÓN HERO --- */
+.contact-hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
     width: 100%;
-    margin-bottom: 1.5rem;
-    transition: all 0.3s ease;
-    outline: none;
+    margin-bottom: var(--spacing-xl);
 }
 
-/* Cambio de color al hacer clic (Usa tu color de acento/rojo) */
-.carta__form input:focus {
-    border-color: #ff4d4d; /* Cambia esto por tu variable --primary-color si prefieres */
-    background: #fff;
+.contact-hero-content {
+    flex: 1.5; /* Asegura que el texto ocupe más espacio */
+    text-align: left;
 }
-.carta__gif {
-    grid-column: 2 / 3;
+
+.contact-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.1;
+}
+
+.contact-description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--accent-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    font-weight: bold;
+    transition: var(--transition-standard);
+}
+
+.contact-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.contact-hero-image {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-hero-image img {
     width: 100%;
     height: auto;
-    border-radius: 30px; /* Redondear el contenedor del gif también */
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
 }
 
-
-/* 3. El Botón (Diseño moderno y redondeado) */
-.button {
-    background-color: #1a1c2e; /* O usa var(--primary-color) para que sea rojo/oscuro sólido */
-    color: white;
-    padding: 1.2rem 3rem;
-    border-radius: 50px; /* Forma de píldora */
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.3s ease, background 0.3s ease;
+/* --- SECCIÓN SERVICIOS --- */
+.contact-services-wrapper {
+    width: 100%;
+    margin-bottom: var(--spacing-xl);
 }
 
-.button:hover {
-    transform: translateY(-3px); /* Pequeño salto hacia arriba */
-    background-color: #ff4d4d; /* Color de acción al pasar el mouse */
-}
-
-.button:active {
-    transform: translateY(0);
-}
-
-/* Botones secundarios (ajustados a tus variables) */
-.simple-button {
-    border: none;
-    background-color: transparent;
-    padding: 0.5rem 1rem;
-    transition: color 0.3s ease;
-}
-
-.simple-button--add {
+.services-subtitle {
+    font-size: 2.5rem;
+    font-weight: 800;
     color: var(--primary-color);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
 }
 
-.simple-button--delete {
-    color: var(--warning-color);
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    width: 100%;
 }
 
-.simple-button--edit {
-    color: var(--success-color);
+.service-card {
+    background-color: var(--bg-card);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-cubic);
+    height: 100%; /* Asegura que todas las tarjetas tengan la misma altura */
 }
 
-/* Animación opcional para elementos que necesiten brillo */
-@keyframes glowing {
-  0% {
-      background-position: 0 0;
-  }
-  50% {
-      background-position: 400% 0;
-  }
-  100% {
-      background-position: 0 0;
-  }
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
 }
 
-/* Media Queries mejoradas */
-@media screen and (max-width: 800px) {
-    .contacto {
-        grid-template-columns: 1fr;
-        padding: 2rem;
+.service-card-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.service-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Contenedor de la sección */
+.contact-form-container {
+    padding: 80px 20px;
+    background-color: #fcfcfc;
+}
+
+/* La Tarjeta del Formulario */
+.contact-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 3.5rem;
+    border-radius: 30px; /* Igual que tus tarjetas de pilares */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Títulos dentro del formulario */
+.form-main-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.form-subtitle {
+    color: #718096;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* Grupos de campos */
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+/* Inputs y Selects */
+.main-contact-form input,
+.main-contact-form select,
+.main-contact-form textarea {
+    padding: 1rem 1.2rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 15px;
+    font-size: 1rem;
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+    color: #2d3748;
+}
+
+.main-contact-form input:focus,
+.main-contact-form textarea:focus,
+.main-contact-form select:focus {
+    background-color: #ffffff;
+    border-color: #d63031; /* El color de tu marca */
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(214, 48, 49, 0.1);
+}
+
+/* El Botón de Envío */
+.submit-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: #d63031; /* Color exacto del botón "Empezar Proyecto" */
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background-color: #b22a2d;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(214, 48, 49, 0.3);
+}
+
+/* Ajuste para textarea */
+.main-contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+    .contact-hero {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .carta__form {
-        grid-area: 1/1;
-        width: 100%;
-        height: auto;
-        min-height: calc(100% - 120px);
+    .contact-hero-content {
+        text-align: center;
+        /* El contenido va primero en móviles */
+        order: 1; 
+        margin-bottom: var(--spacing-lg);
     }
 
-    .carta__gif {
-        display: none;
+    .contact-hero-image {
+        /* El orden de la imagen va después */
+        order: 2;
+        max-width: 80%; /* Reducimos el ancho para que no sea gigante */
+        margin: 0 auto;  /* Centramos la imagen */
+    }
+
+    .contact-title {
+        font-size: 2.5rem;
     }
 }
 
-@media screen and (max-width: 600px) {
-    .contacto {
-        margin-top: 60px;
-        padding: 1rem;
+@media (max-width: 768px) {
+    .contact-page {
+        padding: var(--spacing-lg);
     }
-    
-    .button {
-        max-width: 100%;
+
+    .contact-title {
+        font-size: 2rem;
+    }
+
+    /* Ajuste extra para que la imagen no sea asfixiante */
+    .contact-hero-image img {
+        max-height: 300px; /* Limitamos la altura máxima en móviles */
+        object-fit: contain; /* Evita que se deforme */
     }
 }

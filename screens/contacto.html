@@ -24,51 +24,107 @@
     <header>
         <div id="main-header"></div>
     </header>
-    <main>
-        <section class="contacto">
-            <div class="carta__form">
-                <h2 class="card__title flex flex--center">Contacto</h2>
-                <form action="/screens/registroConcluido.html" class="formulario flex--column">
-                    <fieldset>
-                        <legend class="form__label">Si necesitas contactarme, ingresa nombre y correo.</legend>
-                        <div class="input-container">
-                            <input name="name" id="name" class="input" type="text" placeholder="Nombre" required
-                                data-tipo="nombre">
-                            <label class="input-label" for="name">Nombre</label>
-                            <span class="input-message-error">Este campo no es valido</span>
-                        </div>
-                        <div class="input-container">
-                            <input name="email" id="email" class="input" type="email" placeholder="Email" required
-                                data-tipo="email">
-                            <label class="input-label" for="email">Email</label>
-                            <span class="input-message-error">Este campo no es valido</span>
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend class="form__label">Para contactarme a la brevedad posible, indica tu fecha de
-                            nacimiento y numero telefonico.</legend>
-                        <div class="input-container">
-                            <input name="birth" id="birth" class="input" type="date" placeholder="Fecha de nacimento"
-                                required data-tipo="nacimiento">
-                            <label class="input-label" for="birth">Fecha de nacimiento</label>
-                            <span class="input-message-error">Este campo no es valido</span>
-                        </div>
-                        <div class="input-container">
-                            <input name="phoneNumber" id="phoneNumber" class="input" type="text"
-                                placeholder="Número telefónico" pattern="\d{10}" required minlength="10" maxlength="10"
-                                data-tipo="numero">
-                            <label class="input-label" for="phoneNumber">Número telefónico</label>
-                            <span class="input-message-error">Este campo no es valido</span>
-                        </div>
-                    </fieldset>
-                    <button type="submit" class="button">Contactame!</button>
-                </form>
+        <!-- SECCIÓN DE CONTACTO -->
+<section class="contact-page">
+
+    <!-- BLOQUE 1: PRESENTACIÓN (TÍTULO + ILUSTRACIÓN) -->
+    <div class="contact-hero">
+        <div class="contact-hero-content">
+            <h1 class="contact-title">Impulsamos tu negocio con Ciencia de Datos</h1>
+            <p class="contact-description">
+                Ayudamos a las empresas a identificar patrones, optimizar procesos y anticipar tendencias mediante modelos predictivos y visualizaciones accionables.
+            </p>
+            <a href="#contact-form" class="contact-btn">Empezar Proyecto</a>
+        </div>
+
+        <div class="contact-hero-image">
+            <!-- Aquí va la ilustración principal -->
+            <img src="/img/contacto/Ilustración de ciencia de datos y tecnología.png" alt="Ilustración de análisis de datos">
+        </div>
+    </div>
+
+    <!-- BLOQUE 2: SERVICIOS (LAS 3 TARJETAS) -->
+    <div class="contact-services-wrapper">
+        <h2 class="services-subtitle">Nuestros Pilares</h2>
+        <div class="services-grid">
+            
+            <!-- Tarjeta 1 -->
+            <article class="service-card">
+                <div class="service-card-icon">
+                    <!-- Aquí puedes poner un icono o número -->
+                    <span>01</span>
+                </div>
+                <h3 class="service-card-title">Análisis Exploratorio (EDA)</h3>
+                <p class="service-card-text">
+                    Identificación de variables críticas y limpieza de datos para asegurar bases sólidas.
+                </p>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="service-card">
+                <div class="service-card-icon">
+                    <span>02</span>
+                </div>
+                <h3 class="service-card-title">Modelado Predictivo</h3>
+                <p class="service-card-text">
+                    Implementación de Machine Learning para predicciones precisas y análisis de datos.
+                </p>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="service-card">
+                <div class="service-card-icon">
+                    <span>03</span>
+                </div>
+                <h3 class="service-card-title">Visualización de Impacto</h3>
+                <p class="service-card-text">
+                    Dashboards y reportes interactivos que cuentan la historia de los datos de tu negocio.
+                </p>
+            </article>
+
+        </div>
+    </div>
+    <!-- BLOQUE 3: FORMULARIO DE CONTACTO -->
+    <div class="contact-form-container" id="contact-form">
+        <div class="contact-card">
+            <div class="form-header">
+                <h2 class="form-main-title">Hablemos de tu proyecto</h2>
+                <p class="form-subtitle">Déjanos tus datos y nos pondremos en contacto contigo en menos de 24 horas.</p>
             </div>
-            <div class="carta__gif">
-                <img class="gif-url" src="/img/contacto/slide10_1.gif" alt="Animación de contacto">
-            </div>
-        </section>
-    </main>
+
+            <form class="main-contact-form">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Asunto</label>
+                    <select id="subject" name="subject">
+                        <option value="consultoria">Consultoría General</option>
+                        <option value="machine-learning">Machine Learning</option>
+                        <option value="visualizacion">Visualización de Datos</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Cuéntanos sobre tu proyecto</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Describe brevemente tus necesidades..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+    </div>
+
+</section>
+
+ 
     <footer></footer>
 
     <script src="https://kit.fontawesome.com/59a418c13a.js" crossorigin="anonymous"></script>
