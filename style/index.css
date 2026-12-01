@@ -1,6 +1,6 @@
 
 @import url(/style/base/reset.css);
-@import url(variables.css);
+@import url(/style/base/variables.css);
 /* Reset y variables básicas */
 /* style/index.css */
 
@@ -157,7 +157,7 @@ main {
     color: var(--accent-color);
 }
 .hero {
-    padding: 120px 0;
+    padding: 3rem 0;
     background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
     position: relative;
     overflow: hidden;
